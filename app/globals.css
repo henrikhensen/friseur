@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────
+   Design-Tokens – Premium-Palette
+   Warmes Creme, tiefes Anthrazit, dezentes Gold
+   ───────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --background: 40 33% 97%; /* warmes Off-White / Creme */
+    --foreground: 24 10% 12%; /* tiefes Anthrazit */
+
+    --card: 0 0% 100%;
+    --card-foreground: 24 10% 12%;
+
+    --primary: 24 12% 14%; /* fast schwarz, edel */
+    --primary-foreground: 40 33% 97%;
+
+    --secondary: 36 22% 92%;
+    --secondary-foreground: 24 10% 18%;
+
+    --muted: 36 18% 90%;
+    --muted-foreground: 24 6% 42%;
+
+    --accent: 36 20% 90%;
+    --accent-foreground: 24 10% 18%;
+
+    /* Gold-Akzent für CTAs, Linien, Sterne */
+    --gold: 38 48% 52%;
+    --gold-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 32 16% 86%;
+    --input: 32 16% 86%;
+    --ring: 38 48% 52%;
+
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Sanftes Scroll-Verhalten für Anker-Navigation */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+@layer utilities {
+  /* Goldene Trennlinie / Verzierung */
+  .gold-divider {
+    @apply mx-auto h-px w-16 bg-gold;
+  }
+
+  /* Eyebrow-Label über Section-Titeln */
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.25em] text-gold;
+  }
+
+  /* Dezente Einblend-Animation beim Laden */
+  .animate-on-scroll {
+    @apply opacity-0;
+  }
+}
